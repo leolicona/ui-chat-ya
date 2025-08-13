@@ -1,14 +1,19 @@
-# Unalana - Loyalty Points Web Application
+# Chat Ya! - AI-Powered Multi-Tenant WhatsApp Platform
 
-Unalana is a single, intuitive mobile application where users can collect points from a network of local businesses—from morning coffee shops to neighborhood hair salons—and redeem them for tangible discounts. The platform's cornerstone is its accessibility; by leveraging modern, password-free authentication via WhatsApp, we eliminate a significant barrier to entry for a broad demographic. This creates a frictionless ecosystem where value flows freely between loyal customers and the businesses they love.
+A multi-tenant, AI-powered serverless chat platform designed exclusively for WhatsApp. It enables any business to deploy its own customized and isolated AI agent to automate customer interactions, provide instant customer support, and manage appointments seamlessly.
+
+This isn't just a chatbot; it's a scalable, serverless communication engine built for the modern enterprise. It is built on a high-performance serverless architecture, running on a global network of Cloudflare Workers for instant scalability and low latency. It uses Cloudflare Durable Objects to maintain the context of each WhatsApp conversation, ensuring stateful and accurate interactions. At its core, the platform leverages Google's Gemini AI with advanced function calling, enabling it to query its knowledge base using Cloudflare Vectorize for semantic search, and interact with external APIs to manage tasks like appointment scheduling. All data is securely stored in Cloudflare D1, a serverless SQLite database, which ensures complete data isolation for each business on the platform.
 
 ## Features
 
-- **Password-free Authentication**: Secure login via WhatsApp verification
-- **Material Design 3**: Modern, clean UI following Material 3 design principles
-- **Responsive Layout**: Optimized for mobile and desktop experiences
-- **Dark/Light Mode**: Theme toggle with system preference detection
-- **Cloudflare Integration**: Deployed on Cloudflare's edge network
+- **Multi-Tenant Architecture**: Complete data isolation for each business
+- **AI-Powered Conversations**: Advanced Google Gemini AI with function calling
+- **WhatsApp Integration**: Seamless integration with WhatsApp Business API
+- **Serverless Architecture**: Zero infrastructure management with Cloudflare Workers
+- **Stateful Interactions**: Cloudflare Durable Objects maintain conversation context
+- **Semantic Search**: Cloudflare Vectorize for intelligent knowledge base queries
+- **Appointment Management**: Built-in scheduling and calendar integration
+- **Real-time Analytics**: Track customer interactions and agent performance
 
 ## Technology Stack
 
@@ -18,7 +23,23 @@ Unalana is a single, intuitive mobile application where users can collect points
 - **Routing**: React Router v7
 - **Styling**: Emotion
 - **Build Tool**: Vite
+- **Backend**: Cloudflare Workers (Serverless)
+- **Database**: Cloudflare D1 (Serverless SQLite)
+- **AI Engine**: Google Gemini AI
+- **Vector Storage**: Cloudflare Vectorize
+- **Session Management**: Cloudflare Durable Objects
 - **Deployment**: Cloudflare Workers
+
+## Architecture
+
+The platform follows a serverless-first architecture:
+
+- **Edge Computing**: Global distribution with Cloudflare Workers
+- **State Management**: Durable Objects for conversation persistence
+- **Data Storage**: D1 for relational data with tenant isolation
+- **AI Processing**: Gemini AI with advanced function calling
+- **Vector Search**: Vectorize for semantic knowledge retrieval
+- **Real-time Communication**: WebSocket support via Durable Objects
 
 ## Getting Started
 
@@ -26,13 +47,15 @@ Unalana is a single, intuitive mobile application where users can collect points
 
 - Node.js (v18 or higher)
 - npm or yarn
+- Cloudflare account
+- WhatsApp Business API credentials
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/leolicona/unalana-webapp.git
-cd unalana-webapp
+git clone https://github.com/leolicona/chat-ya-platform.git
+cd chat-ya-platform
 
 # Install dependencies
 npm install
@@ -49,6 +72,16 @@ npm run dev
 - `npm run deploy` - Deploy to Cloudflare Workers
 - `npm run lint` - Run ESLint
 
+### Environment Setup
+
+Create a `.env` file with:
+
+```env
+VITE_WHATSAPP_BUSINESS_PHONE=your_whatsapp_business_number
+VITE_CLOUDFLARE_ACCOUNT_ID=your_account_id
+VITE_CLOUDFLARE_API_TOKEN=your_api_token
+```
+
 ## Project Structure
 
 ```
@@ -64,22 +97,18 @@ npm run dev
   /router        # Routing configuration
   /store         # Zustand state management
   /theme         # Material UI theming
+/worker          # Cloudflare Worker code
 ```
-
-## Architecture
-
-The application follows a clean architecture approach with:
-
-- **Separation of Concerns**: Business logic in hooks, UI in components
-- **Component Composition**: Building complex UIs from simple components
-- **Custom Hooks**: Encapsulating business logic and state management
-- **Material Design**: Following Material 3 design principles
 
 ## Deployment
 
 The application is deployed on Cloudflare Workers using Wrangler:
 
 ```bash
+# Login to Cloudflare
+npx wrangler login
+
+# Deploy the application
 npm run deploy
 ```
 

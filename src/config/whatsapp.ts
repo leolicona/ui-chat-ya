@@ -1,7 +1,7 @@
 // WhatsApp configuration constants
 export const WHATSAPP_CONFIG = {
   // Default phone number for WhatsApp contact (business number)
-  BUSINESS_PHONE_NUMBER: '+15556502524',
+  BUSINESS_PHONE_NUMBER: '+15551509646',
   
   // Default delay before redirecting to WhatsApp (in milliseconds)
   REDIRECT_DELAY: 1500,
@@ -9,10 +9,10 @@ export const WHATSAPP_CONFIG = {
   // Message templates
   MESSAGES: {
     // Authentication message template
-    AUTH_MESSAGE: 'Hola, me gustaría crear una cuenta para unirme a unalana.',
+    AUTH_MESSAGE: 'Hola, me gustaría crear una cuenta para unirme a Chat Ya!.',
     
     // Registration message template
-    REGISTRATION_BASE: 'Hola, soy {name} y me gustaría registrarme en Unalana.',
+    REGISTRATION_BASE: 'Hola, soy {name} y me gustaría registrarme en Chat Ya!.',
     
     // Phone number addition template
     PHONE_ADDITION: ' Mi teléfono es {phone}.',

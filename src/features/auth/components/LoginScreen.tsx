@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+
 import {
   Box,
   Container,
@@ -156,7 +157,7 @@ export const LoginScreen: React.FC = () => {
                 fontSize: { xs: '1.5rem', sm: '2rem', md: '2.125rem' }
               }}
             >
-              unaLana
+              Chat Ya!
             </Typography>
 
             {/* Subtitle */}
@@ -188,7 +189,7 @@ export const LoginScreen: React.FC = () => {
                 fullWidth
                 label="Phone Number"
                 value={phoneNumber}
-                onChange={(e) => setPhoneNumber(e.target.value)}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPhoneNumber(e.target.value)}
                 placeholder="Enter your phone"
                 variant="outlined"
                 error={!!error}
